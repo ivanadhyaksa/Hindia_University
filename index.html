@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hindia University - Manajemen Data Mahasiswa</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=2" />
+  <link rel="shortcut icon" href="assets/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="assets/favicon-192.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section class="login-screen" id="loginScreen" aria-label="Halaman login">
+    <div class="login-layout">
+      <div class="login-brand-panel">
+        <div class="brand login-brand">
+          <div class="brand-icon image-logo">
+            <img src="assets/logo.png" alt="Logo Hindia University">
+          </div>
+          <div>
+            <h1>Hindia University</h1>
+            <p>Academic Data Center</p>
+          </div>
+        </div>
+
+        <div class="login-copy">
+          <p class="eyebrow">Portal Akademik</p>
+          <h2>Kelola data mahasiswa dengan akses yang aman dan terstruktur</h2>
+          <p>Masuk sebagai administrator untuk mengelola data mahasiswa, melihat statistik, dan melakukan pembaruan data akademik.</p>
+        </div>
+
+        <div class="login-highlights">
+          <div class="login-highlight-card">
+            <strong>▦</strong>
+            <span>Manajemen data mahasiswa</span>
+          </div>
+          <div class="login-highlight-card">
+            <strong>◷</strong>
+            <span>Statistik akademik real-time</span>
+          </div>
+          <div class="login-highlight-card">
+            <strong>⚙</strong>
+            <span>Pengaturan sistem lokal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-header">
+          <p class="eyebrow">Login Admin</p>
+          <h3>Selamat datang kembali</h3>
+          <p>Gunakan akun administrator untuk masuk ke dashboard Hindia University.</p>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off">
+          <div class="form-group">
+            <label for="loginEmail">Email / Username</label>
+            <input type="text" id="loginEmail" placeholder="admin@hindia.ac.id" required />
+          </div>
+
+          <div class="form-group password-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-field">
+              <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+              <button type="button" id="togglePassword" aria-label="Tampilkan password">👁</button>
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="remember-check">
+              <input type="checkbox" id="rememberLogin" checked />
+              <span>Ingat saya</span>
+            </label>
+            <button type="button" class="text-btn" id="forgotPasswordBtn">Lupa password?</button>
+          </div>
+
+          <button type="submit" class="primary-btn login-submit">Masuk Dashboard</button>
+        </form>
+
+        <div class="login-demo-info">
+          <span>Akun demo</span>
+          <strong>admin@hindia.ac.id</strong>
+          <small>Password: admin123</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell auth-hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon image-logo">
+          <img src="assets/logo.png" alt="Logo Hindia University">
+        </div>
+        <div>
+          <h1>Hindia University</h1>
+          <p>Academic Data Center</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+          <span class="nav-icon">⌂</span>
+          Dashboard
+        </a>
+        <a href="#mahasiswa" class="nav-link" data-page="mahasiswa">
+          <span class="nav-icon">▦</span>
+          Data Mahasiswa
+        </a>
+        <a href="#form" class="nav-link" data-page="form">
+          <span class="nav-icon">＋</span>
+          Tambah Mahasiswa
+        </a>
+        <a href="#statistik" class="nav-link" data-page="statistik">
+          <span class="nav-icon">◷</span>
+          Statistik
+        </a>
+        <a href="#pengaturan" class="nav-link" data-page="pengaturan">
+          <span class="nav-icon">⚙</span>
+          Pengaturan
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Hindia University</p>
+        <span>Smart Campus Dashboard</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+        <div>
+          <p class="eyebrow">Sistem Manajemen</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="globalSearch" placeholder="Cari mahasiswa..." />
+          </div>
+<button class="icon-btn has-badge" id="notifBtn" data-count="3" title="Notifikasi">🔔</button>          <div class="profile-chip">
+            <div class="avatar" id="profileAvatar">A</div>
+            <span id="profileName">Admin</span>
+          </div>
+          <button class="secondary-btn compact-btn" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <section class="page-section active" id="dashboardPage">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">Hindia University</p>
+            <h3>Membangun generasi unggul dan berintegritas</h3>
+            <p>Satu ruang digital untuk mendukung layanan akademik yang rapi, cepat, dan terpercaya.</p>
+          </div>
+          <button class="primary-btn" id="quickAddBtn">Tambah Mahasiswa</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="content-grid two-columns">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Data Terbaru</p>
+                <h3>Mahasiswa terakhir ditambahkan</h3>
+              </div>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Komposisi</p>
+                <h3>Status Mahasiswa</h3>
+              </div>
+            </div>
+            <div class="status-summary" id="statusSummary"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="mahasiswaPage">
+        <div class="panel">
+          <div class="panel-header flexible">
+            <div>
+              <p class="eyebrow">Arsip Akademik</p>
+              <h3>Data Mahasiswa</h3>
+            </div>
+            <div class="table-tools">
+              <select id="prodiFilter">
+                <option value="">Semua Prodi</option>
+              </select>
+              <select id="statusFilter">
+                <option value="">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+                <option value="Cuti">Cuti</option>
+              </select>
+              <button class="secondary-btn" id="exportBtn">Export JSON</button>
+              <button class="primary-btn" id="addFromTableBtn">Tambah</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIM</th>
+                  <th>Nama Mahasiswa</th>
+                  <th>Program Studi</th>
+                  <th>Semester</th>
+                  <th>Gender</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-card-list" id="mobileCardList"></div>
+          <div class="empty-state hidden" id="emptyState">
+            <div>⌕</div>
+            <h4>Data tidak ditemukan</h4>
+            <p>Coba gunakan kata kunci atau filter lain.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="formPage">
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Form Mahasiswa</p>
+              <h3 id="formTitle">Tambah Mahasiswa Baru</h3>
+            </div>
+          </div>
+
+          <form id="studentForm" autocomplete="off">
+            <input type="hidden" id="studentId" />
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nim">NIM</label>
+                <input type="text" id="nim" placeholder="Contoh: 202401001" required />
+              </div>
+
+              <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" placeholder="Masukkan nama mahasiswa" required />
+              </div>
+
+              <div class="form-group">
+                <label for="prodi">Program Studi</label>
+                <select id="prodi" required>
+                  <option value="">Pilih program studi</option>
+                  <option value="Teknik Informatika">Teknik Informatika</option>
+                  <option value="Sistem Informasi">Sistem Informasi</option>
+                  <option value="Manajemen">Manajemen</option>
+                  <option value="Akuntansi">Akuntansi</option>
+                  <option value="Ilmu Hukum">Ilmu Hukum</option>
+                  <option value="Teknik Sipil">Teknik Sipil</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="semester">Semester</label>
+                <select id="semester" required>
+                  <option value="">Pilih semester</option>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="gender">Jenis Kelamin</label>
+                <select id="gender" required>
+                  <option value="">Pilih jenis kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="status">Status Mahasiswa</label>
+                <select id="status" required>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                  <option value="Cuti">Cuti</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-btn" id="cancelBtn">Batal</button>
+              <button type="submit" class="primary-btn">Simpan Data</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="page-section" id="statistikPage">
+        <div class="content-grid two-columns">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Grafik</p>
+                <h3>Mahasiswa per Program Studi</h3>
+              </div>
+            </div>
+            <div class="bar-chart" id="programChart"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Ringkasan</p>
+                <h3>Statistik Detail</h3>
+              </div>
+            </div>
+            <div class="detail-stats" id="detailStats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="pengaturanPage">
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Pengaturan Sistem</p>
+              <h3>Manajemen Data</h3>
+            </div>
+          </div>
+          <div class="settings-list">
+            <div class="setting-card">
+              <div>
+                <h4>Reset Data Awal</h4>
+                <p>Mengosongkan seluruh data dan mengembalikan sistem ke kondisi awal.</p>
+              </div>
+              <button class="secondary-btn" id="resetDemoBtn">Reset Data</button>
+            </div>
+            <div class="setting-card danger-zone">
+              <div>
+                <h4>Hapus Semua Data</h4>
+                <p>Menghapus seluruh data mahasiswa yang tersimpan pada perangkat ini.</p>
+              </div>
+              <button class="danger-btn" id="clearAllBtn">Hapus Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
